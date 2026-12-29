@@ -2,7 +2,7 @@
   "name": "sftp-esy",
   "displayName": "SFTP Esy",
   "description": "Connect to SFTP servers from VS Code: browse remote files, edit them in place, and upload or download with progress.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "catalystcode",
   "license": "MIT",
   "repository": {
