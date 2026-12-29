@@ -1,0 +1,474 @@
+{
+  "name": "sftp-esy",
+  "displayName": "SFTP Esy",
+  "description": "Connect to SFTP servers, browse remote files, and edit them in place.",
+  "version": "0.1.0",
+  "publisher": "catalystcode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/catalystcode-dev/sftp-esy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/catalystcode-dev/sftp-esy/issues"
+  },
+  "homepage": "https://github.com/catalystcode-dev/sftp-esy#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "sftp",
+    "ssh",
+    "remote",
+    "file transfer",
+    "upload"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": [
+    "onFileSystem:sftp"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sftpEsy",
+          "title": "SFTP",
+          "icon": "resources/sftp.svg"
+        }
+      ]
+    },
+    "views": {
+      "sftpEsy": [
+        {
+          "id": "sftpEsy.explorer",
+          "name": "Connections",
+          "icon": "resources/sftp.svg",
+          "contextualTitle": "SFTP"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "sftpEsy.explorer",
+        "contents": "No SFTP connections yet.\n[Add Connection](command:sftpEsy.addConnection)\nConnections are saved in your user settings. Passwords are kept in your system keychain."
+      }
+    ],
+    "commands": [
+      {
+        "command": "sftpEsy.addConnection",
+        "title": "Add Connection…",
+        "category": "SFTP",
+        "icon": "$(add)"
+      },
+      {
+        "command": "sftpEsy.editConnection",
+        "title": "Edit Connection…",
+        "category": "SFTP",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "sftpEsy.removeConnection",
+        "title": "Remove Connection",
+        "category": "SFTP",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sftpEsy.connect",
+        "title": "Connect",
+        "category": "SFTP",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "sftpEsy.disconnect",
+        "title": "Disconnect",
+        "category": "SFTP",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "sftpEsy.refresh",
+        "title": "Refresh",
+        "category": "SFTP",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sftpEsy.refreshFolder",
+        "title": "Refresh",
+        "category": "SFTP",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sftpEsy.newFile",
+        "title": "New File…",
+        "category": "SFTP",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "sftpEsy.newFolder",
+        "title": "New Folder…",
+        "category": "SFTP",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "sftpEsy.rename",
+        "title": "Rename…",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.delete",
+        "title": "Delete",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.uploadFiles",
+        "title": "Upload Files…",
+        "category": "SFTP",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "sftpEsy.uploadFolder",
+        "title": "Upload Folder…",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.download",
+        "title": "Download…",
+        "category": "SFTP",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "sftpEsy.copyPath",
+        "title": "Copy Remote Path",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.addToWorkspace",
+        "title": "Add Folder to Workspace",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.forgetCredentials",
+        "title": "Forget Saved Password",
+        "category": "SFTP"
+      },
+      {
+        "command": "sftpEsy.showLog",
+        "title": "Show Log",
+        "category": "SFTP"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "sftpEsy.rename",
+        "key": "f2",
+        "when": "focusedView == sftpEsy.explorer"
+      },
+      {
+        "command": "sftpEsy.delete",
+        "key": "delete",
+        "mac": "cmd+backspace",
+        "when": "focusedView == sftpEsy.explorer"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "sftpEsy.newFile",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.newFolder",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.rename",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.delete",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.uploadFiles",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.uploadFolder",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.download",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "sftpEsy.refreshFolder",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "sftpEsy.addConnection",
+          "when": "view == sftpEsy.explorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sftpEsy.refresh",
+          "when": "view == sftpEsy.explorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sftpEsy.showLog",
+          "when": "view == sftpEsy.explorer",
+          "group": "z_log"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sftpEsy.connect",
+          "when": "view == sftpEsy.explorer && viewItem == connection:disconnected",
+          "group": "inline@1"
+        },
+        {
+          "command": "sftpEsy.disconnect",
+          "when": "view == sftpEsy.explorer && viewItem == connection:connected",
+          "group": "inline@1"
+        },
+        {
+          "command": "sftpEsy.uploadFiles",
+          "when": "view == sftpEsy.explorer && viewItem == directory",
+          "group": "inline@1"
+        },
+        {
+          "command": "sftpEsy.newFile",
+          "when": "view == sftpEsy.explorer && viewItem == directory",
+          "group": "inline@2"
+        },
+        {
+          "command": "sftpEsy.connect",
+          "when": "view == sftpEsy.explorer && viewItem == connection:disconnected",
+          "group": "1_connection@1"
+        },
+        {
+          "command": "sftpEsy.disconnect",
+          "when": "view == sftpEsy.explorer && viewItem == connection:connected",
+          "group": "1_connection@1"
+        },
+        {
+          "command": "sftpEsy.newFile",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:connected)$/",
+          "group": "2_new@1"
+        },
+        {
+          "command": "sftpEsy.newFolder",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:connected)$/",
+          "group": "2_new@2"
+        },
+        {
+          "command": "sftpEsy.uploadFiles",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:connected)$/",
+          "group": "3_transfer@1"
+        },
+        {
+          "command": "sftpEsy.uploadFolder",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:connected)$/",
+          "group": "3_transfer@2"
+        },
+        {
+          "command": "sftpEsy.download",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|file)$/",
+          "group": "3_transfer@3"
+        },
+        {
+          "command": "sftpEsy.rename",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|file|other)$/",
+          "group": "4_edit@1"
+        },
+        {
+          "command": "sftpEsy.delete",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|file|other)$/",
+          "group": "4_edit@2"
+        },
+        {
+          "command": "sftpEsy.copyPath",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|file|other)$/",
+          "group": "5_misc@1"
+        },
+        {
+          "command": "sftpEsy.addToWorkspace",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:.*)$/",
+          "group": "5_misc@2"
+        },
+        {
+          "command": "sftpEsy.refreshFolder",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^(directory|connection:connected)$/",
+          "group": "5_misc@3"
+        },
+        {
+          "command": "sftpEsy.editConnection",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^connection:/",
+          "group": "6_manage@1"
+        },
+        {
+          "command": "sftpEsy.forgetCredentials",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^connection:/",
+          "group": "6_manage@2"
+        },
+        {
+          "command": "sftpEsy.removeConnection",
+          "when": "view == sftpEsy.explorer && viewItem =~ /^connection:/",
+          "group": "6_manage@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SFTP Esy",
+      "properties": {
+        "sftpEsy.connections": {
+          "type": "array",
+          "scope": "application",
+          "default": [],
+          "markdownDescription": "Saved SFTP connections. Use **SFTP: Add Connection…** to create one. Passwords are never stored here; they are kept in your system keychain.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "host",
+              "username"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Display name. Must be unique."
+              },
+              "host": {
+                "type": "string",
+                "description": "Hostname or IP address of the server."
+              },
+              "port": {
+                "type": "integer",
+                "default": 22,
+                "minimum": 1,
+                "maximum": 65535,
+                "description": "SSH port."
+              },
+              "username": {
+                "type": "string",
+                "description": "User to log in as."
+              },
+              "authMethod": {
+                "type": "string",
+                "enum": [
+                  "password",
+                  "privateKey",
+                  "agent"
+                ],
+                "enumDescriptions": [
+                  "Ask for a password (also used for keyboard-interactive logins).",
+                  "Use the private key file given in privateKeyPath.",
+                  "Use the keys held by the running SSH agent."
+                ],
+                "default": "password",
+                "description": "How to authenticate."
+              },
+              "privateKeyPath": {
+                "type": "string",
+                "description": "Path to the private key file, for example ~/.ssh/id_ed25519. Used when authMethod is privateKey."
+              },
+              "agent": {
+                "type": "string",
+                "description": "SSH agent socket or pipe. Defaults to the SSH_AUTH_SOCK environment variable (or the OpenSSH agent pipe on Windows)."
+              },
+              "remotePath": {
+                "type": "string",
+                "description": "Remote folder to show. Leave empty to start in the home directory."
+              }
+            }
+          }
+        },
+        "sftpEsy.hostKeyChecking": {
+          "type": "string",
+          "scope": "application",
+          "enum": [
+            "ask",
+            "accept-new"
+          ],
+          "enumDescriptions": [
+            "Ask before trusting a server that has not been seen before.",
+            "Trust new servers automatically. A server whose key has changed still requires confirmation."
+          ],
+          "default": "ask",
+          "description": "What to do when connecting to a server whose host key is not yet trusted."
+        },
+        "sftpEsy.savePasswords": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Save passwords and key passphrases in the system keychain after a successful login."
+        },
+        "sftpEsy.connectTimeout": {
+          "type": "number",
+          "scope": "application",
+          "default": 20,
+          "minimum": 1,
+          "description": "Seconds to wait for a server to respond while connecting. Time spent answering prompts is not counted."
+        },
+        "sftpEsy.keepaliveInterval": {
+          "type": "number",
+          "scope": "application",
+          "default": 30,
+          "minimum": 0,
+          "description": "Seconds between keepalive messages on an idle connection. Set to 0 to disable."
+        },
+        "sftpEsy.showHiddenFiles": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Show files and folders whose name starts with a dot in the SFTP view."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "build": "node esbuild.mjs",
+    "build:production": "npm run check-types && node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "compile-tests": "tsc -p . --outDir out",
+    "test:unit": "npm run compile-tests && node --test --test-reporter=spec \"out/test/unit/**/*.test.js\"",
+    "test:integration": "npm run build:production && npm run compile-tests && vscode-test",
+    "test": "npm run test:unit && npm run test:integration",
+    "vscode:prepublish": "npm run build:production",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "ssh2": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "@types/ssh2": "^1.15.6",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
