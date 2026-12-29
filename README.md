@@ -7,15 +7,30 @@ Works in VS Code 1.90 or newer on Windows, macOS and Linux.
 
 ## Getting started
 
-1. Open the **SFTP** view in the activity bar and choose **Add Connection**.
-2. Enter the server address. You can paste `user@example.com:22` or an
-   `sftp://` URL and the remaining steps are filled in for you.
-3. Choose how to log in: password, private key file, or SSH agent.
-4. The connection opens. The first time you connect to a server you are shown
-   its key fingerprint and asked whether to trust it.
+After installing, connecting takes about a minute.
 
-Click a file to open it. Right-click files, folders and connections for the
-other actions.
+1. Click the **SFTP** icon in the activity bar, the strip of icons at the left
+   edge of VS Code.
+2. Click **Add Connection**. If you already have a connection, use the **+**
+   at the top of the view instead.
+3. Type your server address (an IP address or a name) and press `Enter`. Then
+   answer the questions that follow: the port (22 unless you were told
+   otherwise), your username, how you log in (password, private key file, or
+   SSH agent), an optional start folder, and a name for the connection.
+
+![Steps 1 to 3: the SFTP icon, the Add Connection button and the box for the server address](images/how-to-connect-1.png)
+
+4. The first time you connect to a server you are shown its key fingerprint.
+   Choose **Trust and Connect**, then enter your password when asked. Your
+   server now appears in the SFTP view with a green tick.
+5. Click a file to open it. Saving writes it straight back to the server.
+   Right-click files, folders and connections for the other actions, such as
+   upload, download, rename and delete.
+
+![Steps 4 and 5: the connected server's folders in the SFTP view and a remote file open in the editor](images/how-to-connect-2.png)
+
+As the server address you can also paste `user@example.com:22` or an `sftp://`
+URL, and the answers it contains are filled in for you.
 
 ## Features
 
