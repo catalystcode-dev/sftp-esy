@@ -1,8 +1,8 @@
 {
   "name": "sftp-esy",
   "displayName": "SFTP Esy",
-  "description": "Connect to SFTP servers, browse remote files, and edit them in place.",
-  "version": "0.1.0",
+  "description": "Connect to SFTP servers from VS Code: browse remote files, edit them in place, and upload or download with progress.",
+  "version": "0.1.1",
   "publisher": "catalystcode",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,7 @@
     "url": "https://github.com/catalystcode-dev/sftp-esy/issues"
   },
   "homepage": "https://github.com/catalystcode-dev/sftp-esy#readme",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -23,8 +24,12 @@
     "sftp",
     "ssh",
     "remote",
+    "remote files",
     "file transfer",
-    "upload"
+    "upload",
+    "download",
+    "server",
+    "file explorer"
   ],
   "main": "./dist/extension.js",
   "extensionKind": [

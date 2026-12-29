@@ -120,7 +120,7 @@ is missing. `test:integration` downloads a copy of VS Code on first use; set
 instead.
 
 Install the packaged extension with **Extensions: Install from VSIX…** in VS
-Code, or `code --install-extension sftp-esy-0.1.0.vsix`.
+Code, or `code --install-extension sftp-esy-<version>.vsix`.
 
 ## License
 
